@@ -1,6 +1,8 @@
-# Beijing–Madrid PM2.5 Forecasting
+# CSPC Final Project — Beijing–Madrid PM2.5 Forecasting
 
-The project will train a separate day-ahead PM2.5 model on each city and test whether it transfers to the other city:
+Project goal: build a clear, reproducible day-ahead PM2.5 forecasting study and compare how well models trained in one city transfer to the other.
+
+The project will train a separate model on each city and test whether it transfers:
 
 - Beijing → Madrid
 - Madrid → Beijing
@@ -31,4 +33,4 @@ Then activate it:
 
     conda activate final_project
 
-Read the linked Obsidian note for the implementation guide. `main.py` is intentionally scaffolded with TODOs and will run only after they are implemented.
+Read the Obsidian implementation note for the detailed guide. `main.py` is intentionally scaffolded with TODOs and will run after they are implemented.
