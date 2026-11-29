@@ -5,62 +5,73 @@ import pandas as pd
 
 FEATURES = ["PM2.5", "PM10", "SO2", "NO2", "CO", "O3"]
 TARGET = "PM2.5"
+WINDOW = 192
+WEEK = 168
 ALFA = 0.7
 
-df = pd.read_csv("Beijing_AirQuality_2013_2017")
+df = pd.read_csv("Beijing_AirQuality_2013-2017.csv")
 
-
+expected = np.zeros(24, dtype=np.float32)
 delta_out = 0
 e = 0
+
+
 rng = np.random.default_rng()
-w_1 = rng.random((32, 1008), dtype=np.float32)
+
+w_0 = rng.random((32, 1008), dtype=np.float32)
+w_1 = rng.random((32, 32), dtype=np.float32)
 w_2 = rng.random((24, 32), dtype=np.float32)
-neu = np.zeros(1064, dtype=np.float32)
+
+neu_inp = np.zeros(1008, dtype=np.float32)
+neu_hidd0 = np.zeros(32, dtype=np.float32)
+neu_hidd1 = np.zeros(32, dtype=np.float32)
+neu_out = np.zeros(24, dtype=np.float32)
+
+bias_0 = np.zeros(32, dtype=np.float32)
+bias_1 = np.zeros(32, dtype=np.float32)
+bias_2 = np.zeros(24, dtype=np.float32)
 
 
-def func(x):
+def sigm(x):
     return 1 / (1 + np.exp(-x))
 
 def delta(e, y):
-    # Выход слоя: 1000 * sigmoid(z), поэтому производная равна
-    # y * (1 - y / 1000), где y — уже масштабированный выход.
-    return e * y * (1 - y / 1000)
+    return e * y * (1 - y)
 
-def answer():
-
-    for i in range(32):
-        neu[1008+i] = np.sum(neu[:1008] * w_1[i])
-    neu[1008:1040] = func(neu[1008:1040])
+def scale(arr, FEATURE):
+    return (arr - np.min(df[FEATURE])) / (np.max(df[FEATURE]) - np.min(df[FEATURE]))
 
 
-    for i in range(24):
-        neu[1040+i] = np.sum(neu[1008:1040] * w_2[i])
-    neu[1040:] = func(neu[1040:]) * 1000
+def load_data():
 
-def scales():
-
-    hidden = neu[1008:1040]
-    hidden_delta = np.zeros(32, dtype=np.float32)
+    global neu_inp, expected
     
-    for hidden_i in range(32):
-        for output_i in range(24):
-            hidden_delta[hidden_i] += w_2[output_i, hidden_i] * delta_out[output_i]
+    i = np.random.randint(0, len(df) - WINDOW + 1)
+    while df[i:WINDOW+i][FEATURES].isna().to_numpy().any(): # find window without empty cells
+        i = np.random.randint(0, len(df) - WINDOW + 1)
 
-        hidden_delta[hidden_i] *= hidden[hidden_i] * (1 - hidden[hidden_i])
 
-    w_2 += ALFA * np.outer(delta_out, hidden)
-    w_1 += ALFA * np.outer(hidden_delta, neu[:1008])
+    df_7d = df[i:WEEK+i][FEATURES].copy() # make table of 168 hours with FEATURES
+    expected = scale(df[WEEK+i:WEEK+i+24][TARGET], TARGET).to_numpy(dtype=np.float32) # table values of 24 predicted PM2.5 
+
+    for FEATURE in FEATURES:
+        df_7d[FEATURE] = scale(df_7d[FEATURE], FEATURE) # scale every value of table
+
+    neu_inp = df_7d.to_numpy(dtype=np.float32).reshape(1008) # make the input values
+
+def answer(): # calculate next 24h's PM2.5
+
+    global neu_inp, neu_hidd0, neu_hidd1, neu_out
+
+    neu_hidd0 = sigm(w_0 @ neu_inp + bias_0)
+    neu_hidd1 = sigm(w_1 @ neu_hidd0 + bias_1)
+    neu_out = sigm(w_2 @ neu_hidd1 + bias_2)
+
+
+
+
     
-for i in range(100000):
-    k = np.random.randint(0, 34872)
-    df_8d = df.iloc[k:192+k]
-    df_7d = df_8d[:168].to_numpy().flatten()
-    df_7d = func(df_7d)
-    arr_ans = df_8d[168:]["PM2.5"]
     
-    neu[:1008] = df_7d
-    answer()
 
-    e = arr_ans - neu[1040:]
-    delta_out = delta(e, neu[1040:])
-    scales()
+
+    
