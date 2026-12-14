@@ -66,8 +66,8 @@ Results of one run (the neural network starts from random weights, so its number
 
 Plots of the first predicted hour against the actual value are saved as `AI_prediction_<test>.png` (neural network) and `LR_prediction_<test>.png` (linear regression).
 
-![Beijing, neural network](AI_prediction_Beijing.png)
-![Beijing, linear regression](LR_prediction_Beijing.png)
+![Beijing, neural network](results/AI_prediction_Beijing.png)
+![Beijing, linear regression](results/LR_prediction_Beijing.png)
 
 ### Observations
 
