@@ -62,13 +62,13 @@ def test(model, df, name):
     plt.grid(True)
     plt.xticks(rotation=45)
     plt.tight_layout()
-    plt.savefig(f"LR_prediction_{name}.png", dpi=300)
+    plt.savefig(f"results/LR_prediction_{name}.png", dpi=300)
 
 
 def main():
     data = {
-        "Beijing": load("Beijing_AirQuality_2013-2017.csv"),
-        "Madrid": load("Madrid_AirQuality_2013-2017.csv"),
+        "Beijing": load("dataset/Beijing_AirQuality_2013-2017.csv"),
+        "Madrid": load("dataset/Madrid_AirQuality_2013-2017.csv"),
     }
 
     print(f"{'TEST':<17} | {'MAE':>7} | {'MSE':>7} | {'R2':>6} | sMAPE")

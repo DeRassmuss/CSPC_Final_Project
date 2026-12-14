@@ -10,8 +10,8 @@ WINDOW = WEEK + 24       # WINDOW hours. last 24h and 24h we have to predict
 ALFA = 0.001             # Step 
 
 
-df_beijing = pd.read_csv("Beijing_AirQuality_2013-2017.csv") 
-df_madrid = pd.read_csv("Madrid_AirQuality_2013-2017.csv") 
+df_beijing = pd.read_csv("dataset/Beijing_AirQuality_2013-2017.csv") 
+df_madrid = pd.read_csv("dataset/Madrid_AirQuality_2013-2017.csv") 
 
 
 def prepare(df):
@@ -280,7 +280,7 @@ def test(batches, city):
     plt.xticks(rotation=45)
 
     plt.tight_layout()
-    plt.savefig(f"AI_prediction_{city}.png", dpi=300)
+    plt.savefig(f"results/AI_prediction_{city}.png", dpi=300)
     plt.show()
 
 def main():
