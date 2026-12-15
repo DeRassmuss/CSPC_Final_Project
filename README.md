@@ -20,6 +20,10 @@ Both files contain a `datetime` column and the pollutants `PM2.5`, `PM10`, `SO2`
 
 Pollution levels differ a lot between the two cities (Beijing is roughly 8 times higher on average). This matters for the cross-city tests below.
 
+Sources: 
+https://www.kaggle.com/datasets/sid321axn/beijing-multisite-airquality-data-set
+https://datos.madrid.es/dataset/201200-0-calidad-aire-horario
+
 ## Method
 
 **Preprocessing (same for both models)**
@@ -82,10 +86,8 @@ Plots of the first predicted hour against the actual value are saved as `results
 .
 ├── main.py                           # neural network from scratch (NumPy)
 ├── linear_regression.py              # linear regression baseline (scikit-learn)
-├── Beijing_AirQuality_2013-2017.csv  # data
-├── Madrid_AirQuality_2013-2017.csv   # data
-├── AI_prediction_*.png               # plots, neural network
-├── LR_prediction_*.png               # plots, linear regression
+├── datatset                          # datasets
+├── results                           # plots, neural network, linear regression
 ├── environment.yml                   # conda environment
 └── LICENSE
 ```
